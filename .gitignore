@@ -59,6 +59,12 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .npm
+pnpm-debug.log*
+
+# Vite
+.vite/
+dist/
+*.tsbuildinfo
 
 # OS
 .DS_Store
@@ -68,10 +74,28 @@ yarn-error.log*
 .Trashes
 Thumbs.db
 
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Archivos sensibles locales
+.env.production
+.env.production.local
+*.key
+*.pem
+secrets/
+
 # Logs
 *.log
+*.pid
+*.pid.lock
+.pids/
 
 # Archivos temporales
 *.tmp
 *.swp
 .tmp/
+.cache/
+cache/
+*.bak
+*.orig

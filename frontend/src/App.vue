@@ -1,7 +1,47 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import { ref } from 'vue';
+import ProductList from './components/ProductList.vue';
+import ProductForm from './components/ProductForm.vue';
+import { createProduct, updateProduct } from '@/api/products';
+import type { Product } from './types/product';
+
+const listRef = ref<InstanceType<typeof ProductList> | null>(null);
+const editingProduct = ref<Product | null>(null);
+const showForm = ref(false);
+
+function handleEdit(product: Product){
+  editingProduct. value = {...product};
+  showForm.value = true;
+}
+
+async function handleSave(data: Omit<Product, 'id' | 'created_at'>){
+  if(editingProduct.value?.id){
+    await updateProduct(editingProduct.value.id, data);
+  } else {
+    await createProduct(data);
+  }
+  showForm.value = false;
+  editingProduct.value = null;
+  listRef.value?.load();
+}
+
+function handleCancel() {
+  showForm.value = false;
+  editingProduct.value = null;
+}
+
 </script>
 
 <template>
-  <HelloWorld />
+  <div>
+    <h1>CRUD de Productos</h1>
+    <button v-if="!showForm" @click="showForm = true">Nuevo Producto</button>
+    <ProductForm
+      v-if="showForm"
+      :product="editingProduct"
+      @save="handleSave"
+      @cancel="handleCancel"
+    />
+    <ProductList ref="listRef" @edit="handleEdit"/>
+  </div>
 </template>

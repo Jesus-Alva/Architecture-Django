@@ -11,5 +11,5 @@ echo "PostgreSQL disponible"
 # Aplica migraciones
 python manage.py migrate --noinput
 
-# Ejecuta el comando pasado (por defecto runserver)
+# Ejecuta el comando pasado al contenedor
 exec "$@"

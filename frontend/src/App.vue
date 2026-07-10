@@ -33,9 +33,15 @@ function handleCancel() {
 </script>
 
 <template>
-  <div>
-    <h1>CRUD de Productos</h1>
-    <button v-if="!showForm" @click="showForm = true">Nuevo Producto</button>
+  <div class="container mx-auto p-4">
+    <h1 class="text-2xl text-center font-bold font-mono text-gray-800">
+      CRUD de Productos
+    </h1>
+    <button 
+      v-if="!showForm" 
+      @click="showForm = true" >
+      Nuevo Producto
+    </button>
     <ProductForm
       v-if="showForm"
       :product="editingProduct"
